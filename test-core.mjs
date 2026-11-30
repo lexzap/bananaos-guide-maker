@@ -10,7 +10,7 @@ check(slug("Super Mario Bros. 2") === "super-mario-bros-2", "slug: a title's '. 
 check(JSON.stringify(words("Legend of Zelda, The - Link's Awakening DX (USA, Europe).gbc")) === JSON.stringify(["the", "legend", "of", "zelda", "links", "awakening", "dx"]), "words: ', The' to the front");
 check(score("Super Mario Bros. 3", "Super Mario Bros. 2") === 0, "score: a sequel with another number is 0");
 
-const t = htmlToText('<div class="nav_box noprint"><ul><li>NAV</li></ul></div><p>Before <img src="x" alt="A"> after.</p><br>' +
+const t = htmlToText('<div class="nav&#95;box noprint"><ul><li>NAV</li></ul></div><p>Before <img src="x" alt="A"> after.</p><br>' +
   '<h2><span>Map A</span><span class="mw-editsection">[edit]</span></h2><ul><li>first</li><li>second</li></ul>' +
   '<table><tr><th>Item</th><th>Where</th></tr><tr><td>Key</td><td>Jar</td></tr></table><p>Ref<sup class="reference">[1]</sup> &amp; end.</p>');
 check(t.includes("after.") && !t.includes("NAV"), "text: kept after an <img>, navigation left out");
@@ -42,7 +42,7 @@ const PACK = '<div class="nav_box header_nav noprint"><b>Test Pack</b></div>' +
   '<p>Two: <a href="/wiki/Quest" class="guide_link" title="Quest">Q</a>.</p>' +
   '<ul><li><a href="/wiki/Quest" class="guide_link guide_link-cs5" title="Quest">Quest</a></li>' +
   '<li><a href="/wiki/Pageless" class="guide_link" title="Pageless">Pageless</a></li></ul>' +
-  '<div class="series_box nav_box"><ul><li><a href="/wiki/Next_Game" class="guide_link" title="Next Game">N</a></li></ul></div>';
+  '<div class="series&#95;box nav&#95;box"><ul><li><a href="/wiki/Next_Game" class="guide_link" title="Next Game">N</a></li></ul></div>';
 const packPages = { "Test Pack": PACK, "Quest": "<p>Quest.</p>", "Quest/Walkthrough": "<p>Go.</p>", "Next Game": "<p>No.</p>",
   "Next Game/Walkthrough": "<p>No.</p>", "Pageless": "<p>One page.</p>" };
 const packCall = async (base, p) => p.list === "allpages" ? { query: { allpages: Object.keys(packPages).filter((t) => t.startsWith(p.apprefix)).map((title) => ({ title })) } }

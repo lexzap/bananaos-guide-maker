@@ -193,7 +193,7 @@ export function htmlToText(html) {
       continue;
     }
     if (!closing) {
-      const cls = attr(attrs, "class"), id = attr(attrs, "id");
+      const cls = unescape(attr(attrs, "class")), id = attr(attrs, "id");   // ("nav&#95;box": StrategyWiki's since 2026-11)
       const hide = SKIP.has(tag) || SKIP_CLASS.test(cls) || id === "toc";
       if (m[4] === "/") continue;   // (<tag/>)
       stack.push(hide);
@@ -239,10 +239,10 @@ export function htmlToText(html) {
 export async function includedGames(game, call = api) {
   const d = await call(STRATEGYWIKI, { action: "parse", page: game, prop: "text", redirects: "1" });
   let page = (d.parse && d.parse.text["*"]) || "";
-  const cut = page.search(/<div[^>]*class="[^"]*\bseries_box\b/);
+  const cut = page.search(/<div[^>]*class="[^"]*\bseries(?:_|&#95;)box\b/);   // (StrategyWiki writes "_" as "&#95;" since 2026-11)
   if (cut >= 0) page = page.slice(0, cut);
   const games = [];
-  for (const m of page.matchAll(/<li>\s*(<a [^>]*class="[^"]*\bguide_link\b[^"]*"[^>]*>)/g)) {
+  for (const m of page.matchAll(/<li>\s*(<a [^>]*class="[^"]*\bguide(?:_|&#95;)link\b[^"]*"[^>]*>)/g)) {
     const t = (m[1].match(/title="([^"]+)"/) || [])[1];
     const g = t && unescape(t);
     if (g && g !== game && !games.includes(g)) games.push(g);
